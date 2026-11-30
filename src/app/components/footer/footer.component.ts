@@ -16,7 +16,7 @@ import { NAV_LINKS } from '../navbar/navbar.component';
           <p>SSM: {{ p.ssm.join(' / ') }}</p>
         </div>
         <div>
-          <h4>Pautan Pantas</h4>
+          <h4>Quick Links</h4>
           <ul>
             @for (l of links; track l.path) {
               <li><a [routerLink]="l.path">{{ l.label }}</a></li>
