@@ -1,4 +1,11 @@
-export type MenuCategory = 'Menu Utama' | 'Mee & Laksa' | 'Add-On' | 'Minuman';
+export type MenuCategory = 'Menu Utama' | 'Set Talam' | 'Mee & Laksa' | 'Add-On' | 'Minuman';
+
+export interface Flyer {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+}
 
 export interface MenuItem {
   id: number;

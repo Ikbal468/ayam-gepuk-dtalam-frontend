@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {
   BusinessProfile,
   CustomerReview,
+  Flyer,
   MenuCategory,
   MenuItem,
   OperatingHours,
@@ -23,7 +24,7 @@ export class RestaurantDataService {
     whatsapp: '60192541846',
     contactPerson: 'Gazali',
     takeawayCharge: 0.6,
-    perks: ['Nasi boleh tambah', 'Sambal boleh tambah', 'Air boleh tambah'],
+    perks: ['Nasi boleh tambah', 'Sambal boleh tambah', 'Kuah kacang boleh tambah', 'Sup kosong boleh tambah', 'Air boleh tambah'],
     amenities: ['Parkir Lot Percuma', 'Parkir Tepi Jalan Percuma', 'Mesra Kanak-kanak', 'Tempat Duduk Berkumpulan'],
     socials: {
       tiktok: 'https://www.tiktok.com/@ayamgepukdtalam',
@@ -35,74 +36,135 @@ export class RestaurantDataService {
     },
   };
 
-  readonly categories: MenuCategory[] = ['Menu Utama', 'Mee & Laksa', 'Add-On', 'Minuman'];
+  readonly categories: MenuCategory[] = ['Menu Utama', 'Set Talam', 'Mee & Laksa', 'Add-On', 'Minuman'];
 
   readonly categoryLabels: Record<MenuCategory, string> = {
     'Menu Utama': 'Menu Utama',
+    'Set Talam': 'Set Talam',
     'Mee & Laksa': 'Mee & Laksa',
-    'Add-On': 'Add-On / Lauk Tambahan',
+    'Add-On': 'Menu Tambahan',
     Minuman: 'Minuman',
   };
 
-  readonly menu: MenuItem[] = [
+  readonly flyers: Flyer[] = [
     {
-      id: 1, name: 'Nasi Ayam Gepuk', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
-      inclusions: ['Nasi putih', 'Ayam crispy', 'Sambal gepuk', 'Kobis', 'Tauhu', 'Tempe']
+      id: 'menu-utama',
+      title: 'Menu Utama & COD',
+      subtitle: 'Set Ayam Gepuk Crispy & Original, Nasi Lemak Basmathi, Laksa & Mee Rebus',
+      image: 'assets/images/flyer-menu-utama.jpg',
     },
     {
-      id: 2, name: 'Nasi Ayam Gepuk Special', category: 'Menu Utama', price: 11.9, freeDrink: true, spicy: true, recommended: true,
-      inclusions: ['Nasi putih', 'Ayam goreng crispy', 'Sambal gepuk', 'Kobis goreng', 'Telur mata', 'Tauhu', 'Tempe']
+      id: 'set-talam',
+      title: 'Set Talam & Menu Minuman',
+      subtitle: 'Set Talam untuk 3–5 orang, Menu Tambahan & Minuman Segar',
+      image: 'assets/images/flyer-set-talam.jpg',
     },
-    {
-      id: 3, name: 'Nasi Ayam Penyet', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
-      inclusions: ['Nasi putih', 'Ayam crispy', 'Sambal penyet', 'Timun']
-    },
-    {
-      id: 4, name: 'Nasi Ayam Penyet Special', category: 'Menu Utama', price: 11.9, freeDrink: true, spicy: true,
-      inclusions: ['Nasi putih', 'Ayam crispy', 'Sambal penyet', 'Tauhu', 'Tempe', 'Telur goreng', 'Timun']
-    },
-    {
-      id: 5, name: 'Nasi Ayam Kicap', category: 'Menu Utama', price: 9.9, freeDrink: true,
-      inclusions: ['Nasi putih', 'Ayam kicap', 'Sambal', 'Timun']
-    },
-    {
-      id: 6, name: 'Ayam Kicap Special', category: 'Menu Utama', price: 11.9, freeDrink: true,
-      inclusions: ['Nasi putih', 'Ayam kicap', 'Sambal', 'Tempe', 'Telur goreng', 'Timun']
-    },
-    {
-      id: 7, name: 'Nasi Lemak Telur Mata', category: 'Menu Utama', price: 4.5,
-      inclusions: ['Nasi lemak', 'Sambal ikan bilis', 'Telur mata']
-    },
-    {
-      id: 8, name: 'Nasi Lemak Ayam Crispy', category: 'Menu Utama', price: 8.0, priceMax: 8.9, recommended: true,
-      inclusions: ['Nasi lemak', 'Sambal ikan bilis', 'Kangkung', 'Ayam goreng crispy']
-    },
-    {
-      id: 9, name: 'Nasi Lemak Beras Basmati Ayam', category: 'Menu Utama', price: 9.9,
-      inclusions: ['Nasi lemak (beras basmati)', 'Sambal', 'Ayam crispy', 'Kacang', 'Ikan bilis', 'Telur rebus', 'Timun']
-    },
-    {
-      id: 10, name: 'Nasi Lemak Beras Basmati Special', category: 'Menu Utama', price: 11.9,
-      inclusions: ['Nasi lemak (beras basmati)', 'Sambal', 'Ayam crispy', 'Kacang', 'Ikan bilis', 'Telur goreng', 'Timun']
-    },
-    {
-      id: 11, name: 'Mee Kari', category: 'Mee & Laksa', price: 6.5,
-      inclusions: ['Mee', 'Kuah kari', 'Sayur-sayuran', 'Telur rebus']
-    },
-    {
-      id: 12, name: 'Laksa Utara (Kuah Pekat)', category: 'Mee & Laksa', price: 7.0,
-      inclusions: ['Laksa utara kuah pekat', 'Telur rebus', 'Ulam-ulaman']
-    },
-    { id: 13, name: 'Add-On: Ayam Crispy (Ala Carte)', category: 'Add-On', price: 6.0, inclusions: [] },
-    { id: 14, name: 'Add-On: Hati, Pedal, Jantung', category: 'Add-On', price: 3.0, inclusions: [] },
-    { id: 15, name: 'Add-On: Kobis Goreng', category: 'Add-On', price: 1.0, inclusions: [] },
-    { id: 16, name: 'Air Sejuk (Teh O, Sirap, Oren)', category: 'Minuman', price: 1.5, inclusions: [] },
-    { id: 17, name: 'Air Panas (Nestle)', category: 'Minuman', price: 3.0, inclusions: [] },
-    { id: 18, name: 'Air Sejuk (Nestle)', category: 'Minuman', price: 3.5, inclusions: [] },
-    { id: 19, name: 'Air Tin / Air Botol', category: 'Minuman', price: null, priceNote: 'Lain-lain', inclusions: [] },
   ];
 
-  readonly bestsellers: MenuItem[] = [2, 8, 12].map((id) => this.menu.find((m) => m.id === id)!);
+  readonly menu: MenuItem[] = [
+    {
+      id: 1, name: 'Set C: Ayam Gepuk Crispy Biasa', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Kobis'],
+    },
+    {
+      id: 2, name: 'Set B: Ayam Gepuk Crispy Standard', category: 'Menu Utama', price: 10.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis'],
+    },
+    {
+      id: 3, name: 'Set A: Ayam Gepuk Crispy Special', category: 'Menu Utama', price: 12.5, freeDrink: true, spicy: true, recommended: true,
+      inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis goreng', 'Telur mata'],
+    },
+    {
+      id: 4, name: 'Set C: Ayam Gepuk Original Biasa', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Kobis'],
+    },
+    {
+      id: 5, name: 'Set B: Ayam Gepuk Original Standard', category: 'Menu Utama', price: 10.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis'],
+    },
+    {
+      id: 6, name: 'Set A: Ayam Gepuk Original Special', category: 'Menu Utama', price: 12.5, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis goreng', 'Telur mata'],
+    },
+    {
+      id: 7, name: 'Nasi Lemak Basmathi', category: 'Menu Utama', price: 9.9, freeDrink: true,
+      inclusions: ['Nasi lemak basmathi', 'Ayam crispy', 'Sambal', 'Telur rebus', 'Kacang', 'Ikan bilis', 'Keropok', 'Timun'],
+    },
+    {
+      id: 8, name: 'Nasi Lemak Basmathi Special', category: 'Menu Utama', price: 11.9, freeDrink: true, recommended: true,
+      inclusions: ['Nasi lemak basmathi', 'Ayam crispy', 'Sambal', 'Telur mata', 'Kacang', 'Ikan bilis', 'Keropok', 'Timun'],
+    },
+    {
+      id: 9, name: 'Ayam Kicap', category: 'Menu Utama', price: 9.9, freeDrink: true,
+      inclusions: ['Nasi', 'Ayam kicap', 'Sambal'],
+    },
+    {
+      id: 10, name: 'Ayam Kicap Special', category: 'Menu Utama', price: 11.9, freeDrink: true,
+      inclusions: ['Nasi', 'Ayam kicap', 'Sambal', 'Tempe', 'Telur mata'],
+    },
+    {
+      id: 11, name: 'Ayam Penyet Crispy', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Ayam crispy', 'Sambal penyet'],
+    },
+    {
+      id: 12, name: 'Ayam Penyet Crispy Special', category: 'Menu Utama', price: 11.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Ayam crispy', 'Sambal penyet', 'Telur mata', 'Tempe'],
+    },
+    {
+      id: 13, name: 'Ikan Keli Penyet', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      inclusions: ['Nasi', 'Ikan keli', 'Sambal', 'Timun', 'Tempe'],
+    },
+    {
+      id: 14, name: 'Talam Set A (4 – 5 orang)', category: 'Set Talam', price: 46.0, spicy: true, recommended: true,
+      inclusions: ['Ayam Gepuk Crispy', 'Hati dan pedal', 'Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Timun', 'Kobis'],
+    },
+    {
+      id: 15, name: 'Talam Set B (3 – 4 orang)', category: 'Set Talam', price: 35.0, spicy: true,
+      inclusions: ['Ayam Gepuk Crispy', 'Hati dan pedal', 'Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Timun', 'Kobis'],
+    },
+    {
+      id: 16, name: 'Talam Set C', category: 'Set Talam', price: 42.0, spicy: true,
+      inclusions: ['Ayam Gepuk Crispy 2 set', 'Ayam Kicap 2 set', 'Sambal Gepuk & Sambal Penyet'],
+    },
+    {
+      id: 17, name: 'Talam Set D', category: 'Set Talam', price: 32.0, spicy: true,
+      inclusions: ['Ayam Gepuk Crispy 2 ketul', 'Ayam Kicap 1 set', 'Sambal Gepuk & Sambal Penyet'],
+    },
+    {
+      id: 18, name: 'Laksa', category: 'Mee & Laksa', price: 7.0, recommended: true,
+      inclusions: ['Kuah pekat, lemak berasa', 'Telur rebus', 'Ulam-ulaman'],
+    },
+    {
+      id: 19, name: 'Mee Rebus', category: 'Mee & Laksa', price: 7.0,
+      inclusions: ['Kuah meletup, rasa tak akan lupa', 'Telur rebus', 'Taugeh'],
+    },
+    { id: 20, name: 'Ayam Goreng Crispy', category: 'Add-On', price: 6.0, inclusions: [] },
+    { id: 21, name: 'Hati dan Pedal', category: 'Add-On', price: 3.0, inclusions: [] },
+    { id: 22, name: 'Kobis Goreng', category: 'Add-On', price: 1.0, inclusions: [] },
+    {
+      id: 23, name: 'Air Sejuk (Teh O, Sirap, Oren)', category: 'Minuman', price: 2.0,
+      inclusions: ['Boleh refill'],
+    },
+    {
+      id: 24, name: 'Air Buah (Sourplum, Red Apple, Peach, Lychee)', category: 'Minuman', price: 2.8,
+      inclusions: ['Hanya boleh refill air jenis yang sama sahaja'],
+    },
+    {
+      id: 25, name: 'Air Panas (KitKat, White Coffee, Milo, Teh Tarik)', category: 'Minuman', price: 3.0,
+      inclusions: [],
+    },
+    {
+      id: 26, name: 'Air Sejuk (KitKat, White Coffee, Milo, Teh Tarik)', category: 'Minuman', price: 3.5,
+      inclusions: [],
+    },
+    {
+      id: 27, name: 'Jus Tembikai / Jus Carrot Susu', category: 'Minuman', price: 5.0,
+      inclusions: ['Satu cawan plastik'],
+    },
+    { id: 28, name: 'Air Tin / Air Botol', category: 'Minuman', price: null, priceNote: 'Lain-lain', inclusions: [] },
+  ];
+
+  readonly bestsellers: MenuItem[] = [3, 14, 18].map((id) => this.menu.find((m) => m.id === id)!);
 
   readonly hours: OperatingHours[] = [
     { label: 'Dine-In', type: 'dine-in', days: 'Ahad – Khamis', hours: '11:00 pagi – 7:00 petang' },
