@@ -63,55 +63,55 @@ export class RestaurantDataService {
 
   readonly menu: MenuItem[] = [
     {
-      id: 1, name: 'Set C: Ayam Gepuk Crispy Biasa', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      id: 1, name: 'Set C: Ayam Gepuk Crispy Biasa', category: 'Menu Utama', price: 9.9, spicy: true,
       inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Kobis'],
     },
     {
-      id: 2, name: 'Set B: Ayam Gepuk Crispy Standard', category: 'Menu Utama', price: 10.9, freeDrink: true, spicy: true,
+      id: 2, name: 'Set B: Ayam Gepuk Crispy Standard', category: 'Menu Utama', price: 10.9, spicy: true,
       inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis'],
     },
     {
-      id: 3, name: 'Set A: Ayam Gepuk Crispy Special', category: 'Menu Utama', price: 12.5, freeDrink: true, spicy: true, recommended: true,
+      id: 3, name: 'Set A: Ayam Gepuk Crispy Special', category: 'Menu Utama', price: 12.5, spicy: true, recommended: true,
       inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis goreng', 'Telur mata'],
     },
     {
-      id: 4, name: 'Set C: Ayam Gepuk Original Biasa', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      id: 4, name: 'Set C: Ayam Gepuk Original Biasa', category: 'Menu Utama', price: 9.9, spicy: true,
       inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Kobis'],
     },
     {
-      id: 5, name: 'Set B: Ayam Gepuk Original Standard', category: 'Menu Utama', price: 10.9, freeDrink: true, spicy: true,
+      id: 5, name: 'Set B: Ayam Gepuk Original Standard', category: 'Menu Utama', price: 10.9, spicy: true,
       inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis'],
     },
     {
-      id: 6, name: 'Set A: Ayam Gepuk Original Special', category: 'Menu Utama', price: 12.5, freeDrink: true, spicy: true,
+      id: 6, name: 'Set A: Ayam Gepuk Original Special', category: 'Menu Utama', price: 12.5, spicy: true,
       inclusions: ['Nasi', 'Sambal', 'Kuah kacang', 'Tempe', 'Tahu', 'Keropok', 'Kobis goreng', 'Telur mata'],
     },
     {
-      id: 7, name: 'Nasi Lemak Basmathi', category: 'Menu Utama', price: 9.9, freeDrink: true,
+      id: 7, name: 'Nasi Lemak Basmathi', category: 'Menu Utama', price: 9.9,
       inclusions: ['Nasi lemak basmathi', 'Ayam crispy', 'Sambal', 'Telur rebus', 'Kacang', 'Ikan bilis', 'Keropok', 'Timun'],
     },
     {
-      id: 8, name: 'Nasi Lemak Basmathi Special', category: 'Menu Utama', price: 11.9, freeDrink: true, recommended: true,
+      id: 8, name: 'Nasi Lemak Basmathi Special', category: 'Menu Utama', price: 11.9, recommended: true,
       inclusions: ['Nasi lemak basmathi', 'Ayam crispy', 'Sambal', 'Telur mata', 'Kacang', 'Ikan bilis', 'Keropok', 'Timun'],
     },
     {
-      id: 9, name: 'Ayam Kicap', category: 'Menu Utama', price: 9.9, freeDrink: true,
+      id: 9, name: 'Ayam Kicap', category: 'Menu Utama', price: 9.9,
       inclusions: ['Nasi', 'Ayam kicap', 'Sambal'],
     },
     {
-      id: 10, name: 'Ayam Kicap Special', category: 'Menu Utama', price: 11.9, freeDrink: true,
+      id: 10, name: 'Ayam Kicap Special', category: 'Menu Utama', price: 11.9,
       inclusions: ['Nasi', 'Ayam kicap', 'Sambal', 'Tempe', 'Telur mata'],
     },
     {
-      id: 11, name: 'Ayam Penyet Crispy', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      id: 11, name: 'Ayam Penyet Crispy', category: 'Menu Utama', price: 9.9, spicy: true,
       inclusions: ['Nasi', 'Ayam crispy', 'Sambal penyet'],
     },
     {
-      id: 12, name: 'Ayam Penyet Crispy Special', category: 'Menu Utama', price: 11.9, freeDrink: true, spicy: true,
+      id: 12, name: 'Ayam Penyet Crispy Special', category: 'Menu Utama', price: 11.9, spicy: true,
       inclusions: ['Nasi', 'Ayam crispy', 'Sambal penyet', 'Telur mata', 'Tempe'],
     },
     {
-      id: 13, name: 'Ikan Keli Penyet', category: 'Menu Utama', price: 9.9, freeDrink: true, spicy: true,
+      id: 13, name: 'Ikan Keli Penyet', category: 'Menu Utama', price: 9.9, spicy: true,
       inclusions: ['Nasi', 'Ikan keli', 'Sambal', 'Timun', 'Tempe'],
     },
     {

@@ -16,9 +16,6 @@ import { MenuItem } from '../../models/restaurant.model';
         <p class="incl">{{ item().inclusions.join(', ') }}</p>
       }
       <div class="tags">
-        @if (item().freeDrink) {
-          <span class="badge badge-red">Percuma Air</span>
-        }
         @if (item().spicy) {
           <span class="badge badge-soft">🌶️ Pedas</span>
         }

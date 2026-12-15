@@ -36,7 +36,7 @@ import { SeoService } from '../../services/seo.service';
           <div class="grid grid-3" style="margin-top: 24px">
             <div class="card pillar"><div class="icon">🍗</div><h3>Digoreng Segar Setiap Hari</h3><p>Ayam besar, lembap di dalam dan rangup di luar.</p></div>
             <div class="card pillar"><div class="icon">🌶️</div><h3>Sambal Gepuk Istimewa</h3><p>Sambal dengan pedas yang seimbang, sedap bersama nasi panas.</p></div>
-            <div class="card pillar"><div class="icon">🍚</div><h3>Portion Berbaloi</h3><p>Nasi, sambal dan air boleh tambah. Percuma air untuk set utama.</p></div>
+            <div class="card pillar"><div class="icon">🍚</div><h3>Portion Berbaloi</h3><p>Nasi, sambal, kuah kacang, sup kosong dan air boleh tambah (free refill).</p></div>
           </div>
         </div>
       </section>

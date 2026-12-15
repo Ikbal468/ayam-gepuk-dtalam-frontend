@@ -33,7 +33,7 @@ import { SeoService } from '../../services/seo.service';
         <div class="container">
           <div class="promo">
             <h2>Set RM 9.90 – Nasi, Sambal &amp; Air Boleh Tambah!</h2>
-            <p>Percuma air untuk set nasi utama. Bungkus: tambahan RM {{ data.profile.takeawayCharge.toFixed(2) }}.</p>
+            <p>Percuma tambah nasi, sambal, kuah kacang, sup kosong &amp; air (dine-in). Bungkus: tambahan RM {{ data.profile.takeawayCharge.toFixed(2) }}.</p>
           </div>
         </div>
       </section>

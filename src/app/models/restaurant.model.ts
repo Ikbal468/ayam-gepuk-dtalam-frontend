@@ -18,7 +18,6 @@ export interface MenuItem {
   inclusions: string[];
   description?: string;
   recommended?: boolean;
-  freeDrink?: boolean;
   spicy?: boolean;
 }
 

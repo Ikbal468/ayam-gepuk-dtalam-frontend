@@ -16,7 +16,7 @@ import { SeoService } from '../../services/seo.service';
       <section class="page-hero">
         <div class="container">
           <h1>Menu Kami</h1>
-          <p>Harga sebenar di kedai. Set nasi utama termasuk percuma air.</p>
+          <p>Harga sebenar di kedai. Percuma tambah nasi, sambal, kuah kacang, sup kosong &amp; air.</p>
         </div>
       </section>
       <section class="section">
